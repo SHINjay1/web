@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaewon Shin</title>
+<meta name="description" content="Jaewon Shin, designer. Portfolio.">
+<style>
+@font-face{font-family:Interop;font-weight:300;font-display:swap;src:url(fonts/interop-korean-300-normal.woff2) format('woff2');unicode-range:U+3131-318E,U+3200-321C,U+3260-327B,U+AC00-D7A3}
+@font-face{font-family:Interop;font-weight:300;font-display:swap;src:url(fonts/interop-latin-300-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Interop;font-weight:500;font-display:swap;src:url(fonts/interop-korean-500-normal.woff2) format('woff2');unicode-range:U+3131-318E,U+3200-321C,U+3260-327B,U+AC00-D7A3}
+@font-face{font-family:Interop;font-weight:500;font-display:swap;src:url(fonts/interop-latin-500-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Interop;font-weight:700;font-display:swap;src:url(fonts/interop-korean-700-normal.woff2) format('woff2');unicode-range:U+3131-318E,U+3200-321C,U+3260-327B,U+AC00-D7A3}
+@font-face{font-family:Interop;font-weight:700;font-display:swap;src:url(fonts/interop-latin-700-normal.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122,U+2191,U+2193,U+2212}
+/* 그리드: 휴대폰 4칸 / 태블릿 8칸 / 데스크톱 12칸. 간격은 모두 8의 배수 */
+:root{color-scheme:light;--bg:#f7f6ef;--ink:#1b1f1d;--c:#335043;--t:#335043;--w:#fff;--bar:40px;--foot:112px;--name:16.4vw;--nt:88px;--up:32px;--dot:6px;--b:35vw;--n:4;--gut:16px;--mar:16px;--sec:80px}
+@media(min-width:640px){:root{--foot:80px;--name:min(16.4vw,240px);--nt:96px;--up:48px;--dot:8px;--b:clamp(168px,min(20vw,32vh),320px);--n:8;--gut:24px;--mar:40px;--sec:112px}}
+@media(min-width:1024px){:root{--n:12;--gut:24px;--mar:clamp(48px,5.56vw,80px);--sec:144px}}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--gut);width:100%;max-width:calc(1280px + 2*var(--mar));margin-inline:auto;padding-inline:var(--mar)}
+:where(.row)>*{grid-column:1/-1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);transition:background .3s,color .3s;font:500 16px/24px Interop,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* 두 언어를 같은 칸에 겹쳐 두고 하나만 보이게 해서, 바꿔도 자리가 움직이지 않음 */
+[data-en]{display:grid;align-items:start}[data-en]>span{grid-area:1/1}
+#site:not(.e) .en,#site.e .ko{visibility:hidden}
+/* 녹색: 이름, 메뉴, 제목, 분류. 검정: 읽어야 하는 정보 */
+header,h1,h2,dt{color:var(--t)}
+/* 상단바: 바탕과 같은 베이지 + 아래에 녹색 경계선. 가운데 칸(Work)이 화면 정중앙 */
+#site{padding-top:var(--bar)}
+header.row{position:fixed;inset:0 0 auto;z-index:4;height:var(--bar);max-width:none;padding-inline:max(var(--mar),calc((100% - 1280px)/2));color:var(--t);border-bottom:1px solid var(--c);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;font-size:14px;line-height:32px;transition:background .3s}
+header.row>*{grid-column:auto}
+/* 상단바 바탕: 기본은 베이지. Work 구역이 지나가는 높이만큼만 흰색으로 덮임 (불투명) */
+#site::before,.tint i{content:"";position:fixed;inset:0 0 auto;z-index:2;height:var(--bar);background:var(--bg);transition:background .3s}
+.tint{position:absolute;inset:0;z-index:3;clip-path:inset(0);pointer-events:none}.tint i{background:var(--w)}
+.logo{display:grid;place-content:center;width:64px;height:24px;border:1px dashed;font-size:12px;line-height:16px}
+header nav{display:grid;grid-template-columns:52px auto 52px;column-gap:16px}
+header nav>a{justify-items:center}header nav>a:first-child{justify-items:end}header nav>a:last-child{justify-items:start}
+/* 밑줄: 왼쪽부터 그어지고, 사라질 때는 왼쪽부터 지워짐 */
+header nav a>span,.l span,.tags button>span{padding-block:2px;line-height:20px;background:linear-gradient(currentColor,currentColor) 100% 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.3,0,.1,1)}
+header nav a[aria-current]>span,.l [aria-pressed=true] span,.tags .in>span,.tags [aria-pressed=true]>span{background-position:0 100%;background-size:100% 1px}
+@media(hover:hover){header nav a:hover>span,.l button:hover span{background-position:0 100%;background-size:100% 1px}}
+.l{display:flex;justify-content:flex-end;gap:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;padding:0}
+.l button{min-width:24px;min-height:32px;font-size:12px;font-weight:300;opacity:.8;text-align:center}
+.l button:last-child{min-width:0}
+.l [aria-pressed=true]{opacity:1}.l span{line-height:16px}
+h1,h2,p,dl,dd{margin:0}
+h1{font-weight:500;font-size:clamp(48px,14.6vw,208px);line-height:1.12;letter-spacing:-.075em;text-indent:-.03em;margin-block:8px 24px}
+.big b{font-weight:700;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:.16em;text-underline-offset:.24em;text-decoration-skip-ink:none}
+.ph{position:relative;display:block;overflow:hidden;background:var(--c)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+/* 하프톤: 흑백 사진과 점 무늬를 반씩 섞은 뒤, 밝기 경계에서 딱 잘라 녹색 두 톤으로 만듦. --dot = 점 간격 */
+.g{position:absolute;inset:0;filter:url(#half)}
+.g::after{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(circle closest-side,#fff,transparent) 0 0/var(--dot) var(--dot),radial-gradient(circle closest-side,#fff,transparent) calc(var(--dot)/2) calc(var(--dot)/2)/var(--dot) var(--dot),#000}
+.c{position:absolute;inset:0;opacity:0;transition:opacity .5s cubic-bezier(.3,0,.2,1)}
+.on .c,a:focus-visible .c{opacity:1}
+/* 작업 이름: 사진 한가운데 흰 글씨. 밝은 사진에서도 읽히도록 사진 전체를 고르게 살짝 어둡게 */
+.ph::after{content:"";position:absolute;inset:0;background:rgb(16 24 20/.42);transition:background .5s}
+.on::after,a:focus-visible .ph::after{background:rgb(16 24 20/.34)}
+@media(hover:hover){a:hover .c{opacity:1}a:hover .ph::after{background:rgb(16 24 20/.34)}}
+.nm{text-shadow:0 0 18px rgb(16 24 20/.45);position:absolute;inset:0;z-index:1;place-content:center;justify-items:center;text-align:center;padding:16px;color:#fff;font-weight:300;font-size:32px;line-height:40px;letter-spacing:-.035em}
+.item .ph{aspect-ratio:var(--r)}
+.cap{position:absolute;inset:auto 0 0;z-index:1;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;color:#fff;font-weight:300;font-size:12px;line-height:16px;text-shadow:0 0 8px rgb(16 24 20/.7)}
+h2{font-weight:500;font-size:min(32px,8vw);line-height:40px;letter-spacing:-.045em}
+/* Work: 흰 구역 전체를 세로 블록들이 떠다님. 제목은 블록 뒤에 깔림 */
+.work{padding-top:calc(var(--bar) + 40px)}
+.item{position:absolute;left:0;top:0;z-index:1;width:calc(var(--b)*sqrt(var(--r)));will-change:transform}
+.item .nm{font-size:max(16px,calc(var(--b)*.105));line-height:1.2;padding:8px}
+.item .ph::before{content:"";position:absolute;inset:auto 0 0;height:56px;z-index:1;background:linear-gradient(transparent,rgb(16 24 20/.6))}
+@media(max-width:639.98px){.tags{min-height:56px;align-content:start}}
+/* 휴대폰, 태블릿: 구역 높이가 사진에 맞춰 늘어남 (사진 크기와 자리는 스크립트의 place) */
+.band.sm{min-height:0}
+/* 태그 필터: 올리면 해당 사진만 컬러, 누르면 고정 */
+.tags [data-en]>span{display:none}#site:not(.e) .tags .ko,#site.e .tags .en{display:block}
+.wh{display:flex;align-items:baseline;gap:8px 16px;width:fit-content!important}.work .wh h2{flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:0 14px}.tags button{min-height:28px;color:var(--t);font-size:12px;line-height:20px;font-weight:300;align-items:center}
+.band .pick .c{opacity:1!important}
+
+/* 표지: 첫 화면을 꽉 채움. 휴대폰 주소창 높이까지 고려한 svh */
+.cover{align-content:end;height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:360px;padding-block:24px 32px}
+
+/* 이름: 글자를 누르면 그 글자만 위로 쭉 늘어났다가 천천히 돌아옴 */
+.cover h1{justify-items:center;text-align:center;text-indent:0;margin:0;font-size:var(--name);line-height:1.05;white-space:nowrap}
+#site{overflow-x:clip;position:relative}
+#game{position:absolute;left:0;top:0;z-index:1;width:100%;height:100vh;height:100svh;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cover h1 b{display:inline-block;font-weight:inherit}
+.cover h1 .ko i{position:relative;height:1.05em;vertical-align:top}.cover h1 svg{position:absolute;left:0;top:0;height:1.05em;overflow:visible;fill:currentColor}.cover h1 path{transform-box:fill-box;transform-origin:50% 100%}
+.cover h1>span{margin-right:.038em}.cover h1 i{display:inline-block;transform-origin:50% 85%;font-style:normal;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+/* 휴대폰, 태블릿: 한글 이름은 글자 수가 적어 작아 보이므로 1.3배. 아래쪽 선은 영어 이름과 같게 */
+@media(max-width:1023.98px),(hover:none){:root{--nt:calc(64px + var(--name)*.36)}.cover h1>.ko{font-size:1.3em;margin-top:-.2423em}}
+/* 구역 높이: 표지, About, Work, Contact 모두 화면 한 개 */
+/* About을 누르면 이름이 화면 위(--nt)에 남고 그 아래에 About이 보임. --keep = 이름이 차지하는 높이, About은 나머지를 정확히 채움 */
+#about{--keep:calc(var(--nt) + var(--name)*.895 + 32px);scroll-margin-top:var(--keep);min-height:calc(100vh - var(--keep));min-height:calc(100svh - var(--keep));padding-block:var(--up) 40px;align-content:start;row-gap:16px}
+/* Work: 화면 끝까지 흰색, 위아래가 딱 잘림 */
+.band{position:relative;overflow:hidden;height:100vh;height:100svh;min-height:600px;background:var(--w);transition:background .3s}
+.det{padding-top:40px;padding-bottom:var(--sec)}
+.contact{padding-top:calc(var(--bar) + 40px);row-gap:16px;min-height:calc(100vh - var(--foot));min-height:calc(100svh - var(--foot));align-content:start}
+/* 연락처: 제목과 같은 크기, 얇은 굵기, 세로 배열 */
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--t);font-weight:300;font-size:min(32px,8vw);line-height:40px;letter-spacing:-.045em}
+.links a,.links button{display:inline-flex;align-items:center;gap:.3em;min-height:0;font-weight:inherit;letter-spacing:inherit;text-align:left}
+.links u{text-decoration-thickness:1px;text-underline-offset:.18em}.links :is(a,button):hover u{text-decoration-thickness:2px}
+.links button{user-select:text}.links-note{min-height:24px;color:var(--ink)}.i2,.ok .i1{display:none!important}.ok .i2{display:block!important}
+.links svg{width:.5em;height:.5em;flex:none;fill:none;stroke:currentColor;stroke-width:.8}
+.det[hidden],#home[hidden]{display:none}
+.det .ttl{margin-block:0 32px;font-size:clamp(40px,9vw,128px);outline:0}
+.shot{display:block;width:100%;height:100%;object-fit:cover;background:var(--c)}.full{aspect-ratio:3/2}.half{aspect-ratio:4/3}.half.b{object-position:70% 80%;margin-top:16px}
+.meta{display:grid;grid-template-columns:subgrid}.txt{margin-top:64px;row-gap:16px}.txt p{font-size:20px;line-height:32px}.pair{margin-top:64px}
+.next{margin-top:var(--sec);color:var(--t);row-gap:24px;align-items:end}.nx>span{display:grid}.nx b{color:var(--ink);font-weight:500;font-size:40px;line-height:48px;letter-spacing:-.045em}
+.big{font-size:32px;line-height:46px;letter-spacing:-.045em}
+.fact{grid-column:span 2;margin-top:16px}.fact dt{font-weight:700}
+/* 맨 아래: Contact와 합쳐 화면 한 개 */
+.end{height:var(--foot);align-content:end;row-gap:8px;padding-bottom:16px;text-align:center}.end p{font-size:12px;line-height:16px}.end .cp{font-size:14px;line-height:24px}
+.end a{text-decoration:underline}
+@media(min-width:640px){
+header.row{font-size:16px}header nav{grid-template-columns:72px auto 72px;column-gap:32px}
+
+.wh{gap:8px 24px}.tags{gap:0 24px}.tags button{font-size:16px;line-height:24px;min-height:32px}.item .cap{font-size:14px;line-height:20px;padding:10px 14px}
+#about h2,.contact h2,.txt h2,.next>:first-child{grid-column:1/4}.big,.links,.links-note,.txt p,.nx{grid-column:4/-1}.half{grid-column:span 4}.half.b{margin-top:0}.full{aspect-ratio:16/9}.meta .fact{grid-column:span 2!important}
+.fact{grid-column:4/6;margin-top:24px}.fact+.fact{grid-column:6/-1}
+h2,.big,.links{font-size:40px;line-height:48px}
+.big{line-height:56px}
+}
+@media(min-width:1024px){
+#about h2,.contact h2,.txt h2,.next>:first-child{grid-column:1/5}.big,.links,.links-note,.txt p,.nx{grid-column:5/-1}.half{grid-column:span 6}.meta .fact{grid-column:span 3!important}.txt p{font-size:24px;line-height:40px;max-width:30em}.nx b{font-size:56px;line-height:64px}.txt{margin-top:96px}.pair{margin-top:96px}
+.fact{grid-column:5/9}.fact+.fact{grid-column:9/-1}
+h2,.big,.links{line-height:56px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="half" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="linear" slope="7" intercept="-2.7"/><feFuncG type="linear" slope="7" intercept="-2.7"/><feFuncB type="linear" slope="7" intercept="-2.7"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".12 .66"/><feFuncG type="table" tableValues=".22 .75"/><feFuncB type="table" tableValues=".175 .7"/></feComponentTransfer></filter></svg>
+<div id="site" class="e">
+<header class="row"><a class="home" href="#top" aria-label="Jaewon Shin, home"><span class="logo">My logo</span></a><nav aria-label="Menu"><a href="#about" data-en="About">소개</a><a href="#work" data-en="Work">작업</a><a href="#contact" data-en="Contact">연락</a></nav><span class="l" role="group" aria-label="Language"><button id="en" lang="en" aria-label="English"><span>EN</span></button><button id="kr" lang="ko" aria-label="한국어"><span>KR</span></button></span></header>
+<main id="home">
+<section class="row cover" id="top"><h1 data-en="Jaewon Shin">신재원</h1></section>
+<section class="row" id="about">
+<h2 data-en="About">소개</h2>
+<p class="big" data-en="A designer who observes people and makes things <b>easy to use</b>.">사람을 관찰하고 <b>쓰기 편한 물건</b>을 만드는 디자이너입니다.</p>
+<dl class="fact"><dt data-en="Education">학교</dt><dd data-en="Human-centered design at UNIST, fourth year in 2027">유니스트 인간중심디자인공학과, 2027년 기준 4학년</dd></dl>
+<dl class="fact"><dt data-en="Interests">관심 분야</dt><dd data-en="Product design, user experience (sample)">제품 디자인, 사용자 경험 (예시)</dd></dl>
+</section>
+<div class="band" id="work"><div class="tint" aria-hidden="true"><i></i></div><section class="row work"><div class="wh" id="wh"><h2 data-en="Work">작업</h2><div class="tags" role="group" aria-label="Filter"><button data-tag="Product" aria-pressed="false" data-en="#Product">#제품</button><button data-tag="Space" aria-pressed="false" data-en="#Space">#공간</button><button data-tag="Graphic" aria-pressed="false" data-en="#Graphic">#그래픽</button><button data-tag="Personal work" aria-pressed="false" data-en="#Personal work">#개인 작업</button></div></div>
+<!-- 카드 크기 바꾸는 곳: --r = 사진 비율(가로/세로). 넓이는 모두 같게 자동 계산됨 -->
+<a class="item" draggable="false" data-tag="Product" style="--r:3/4" href="#project-1"><span class="ph"><span class="g"><img src="img/coffee.jpg" alt="받침 위에 놓인 커피잔과 숟가락"></span><img class="c" src="img/coffee.jpg" alt=""><b class="nm" data-en="Project one">작업 이름 하나</b><span class="cap"><span data-en="#Product">#제품</span><span>2027</span></span></span></a>
+<a class="item" draggable="false" data-tag="Space" style="--r:16/9" href="#project-2"><span class="ph"><span class="g"><img src="img/temple.jpg" alt="기와지붕과 단청이 있는 전각"></span><img class="c" src="img/temple.jpg" alt=""><b class="nm" data-en="Project two">작업 이름 둘</b><span class="cap"><span data-en="#Space">#공간</span><span>2027</span></span></span></a>
+<a class="item" draggable="false" data-tag="Graphic" style="--r:1/1" href="#project-3"><span class="ph"><span class="g"><img src="img/flower.jpg" alt="주황빛 다알리아 꽃"></span><img class="c" src="img/flower.jpg" alt=""><b class="nm" data-en="Project three">작업 이름 셋</b><span class="cap"><span data-en="#Graphic">#그래픽</span><span>2027</span></span></span></a>
+<a class="item" draggable="false" data-tag="Personal work" style="--r:3/2" href="#project-4"><span class="ph"><span class="g"><img src="img/cat.jpg" alt="얼룩 고양이 얼굴"></span><img class="c" src="img/cat.jpg" alt=""><b class="nm" data-en="Project four">작업 이름 넷</b><span class="cap"><span data-en="#Personal work">#개인 작업</span><span>2027</span></span></span></a>
+<a class="item" draggable="false" data-tag="Graphic" style="--r:4/5" href="#project-5"><span class="ph"><span class="g"><img src="img/shapes.jpg" alt="색색의 공이 쌓인 입체 도형"></span><img class="c" src="img/shapes.jpg" alt=""><b class="nm" data-en="Project five">작업 이름 다섯</b><span class="cap"><span data-en="#Graphic">#그래픽</span><span>2027</span></span></span></a>
+</section></div>
+<section class="row contact" id="contact"><h2 data-en="Contact">연락</h2>
+<ul class="links"><li><button id="copy" title="Copy email"><u>jay1isnocap@gmail.com</u><svg class="i1" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM8 4V1.5H1.5V8H4"/></svg><svg class="i2" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.8 2.8L10 3.2"/></svg></button></li>
+<li><a href="https://www.linkedin.com/in/jaewon-shin-19b896371/?locale=ko" target="_blank" rel="noopener"><u>LinkedIn</u><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5l7-7M4 2.5h5.5V8"/></svg></a></li>
+<li><span>Instagram</span></li></ul>
+<p class="links-note" id="done" role="status"></p>
+</section>
+</main>
+<main class="det" id="d-project-1" hidden>
+<section class="row"><h1 class="ttl" tabindex="-1" data-en="Project one">작업 이름 하나</h1>
+<img class="shot full" src="img/coffee.jpg" alt="받침 위에 놓인 커피잔과 숟가락">
+<div class="meta"><dl class="fact"><dt data-en="Type">분류</dt><dd data-en="Product">제품</dd></dl><dl class="fact"><dt data-en="Year">연도</dt><dd data-en="2027 (sample)">2027 (예시)</dd></dl><dl class="fact"><dt data-en="Role">맡은 일</dt><dd data-en="What you did">직접 맡은 일</dd></dl><dl class="fact"><dt data-en="Team">팀</dt><dd data-en="Number of people">함께한 인원</dd></dl></div></section>
+<section class="row txt"><h2 data-en="Problem">문제</h2><p data-en="Who was struggling, when, and why. Start with one scene you saw yourself.">누가, 언제, 무엇 때문에 불편했는지 적을 자리입니다. 직접 본 장면 하나로 시작하면 좋아요.</p></section>
+<section class="row txt"><h2 data-en="Process">과정</h2><p data-en="What you observed, the ideas you dropped, and why you chose this one.">무엇을 관찰했고, 어떤 안을 버렸고, 왜 이 안을 골랐는지 적을 자리입니다.</p></section>
+<section class="row pair"><img class="shot half a" src="img/coffee.jpg" alt="받침 위에 놓인 커피잔과 숟가락"><img class="shot half b" src="img/coffee.jpg" alt="받침 위에 놓인 커피잔과 숟가락"></section>
+<section class="row txt"><h2 data-en="Outcome">결과</h2><p data-en="The finished work, and what changed for the people who tried it.">완성된 모습과, 써 본 사람에게 무엇이 달라졌는지 적을 자리입니다.</p></section>
+<nav class="row next" aria-label="Projects"><a href="#work" data-en="All work">전체 작업</a><a class="nx" href="#project-2"><span  data-en="Next">다음 작업</span><b  data-en="Project two">작업 이름 둘</b></a></nav>
+</main>
+<main class="det" id="d-project-2" hidden>
+<section class="row"><h1 class="ttl" tabindex="-1" data-en="Project two">작업 이름 둘</h1>
+<img class="shot full" src="img/temple.jpg" alt="기와지붕과 단청이 있는 전각">
+<div class="meta"><dl class="fact"><dt data-en="Type">분류</dt><dd data-en="Space">공간</dd></dl><dl class="fact"><dt data-en="Year">연도</dt><dd data-en="2027 (sample)">2027 (예시)</dd></dl><dl class="fact"><dt data-en="Role">맡은 일</dt><dd data-en="What you did">직접 맡은 일</dd></dl><dl class="fact"><dt data-en="Team">팀</dt><dd data-en="Number of people">함께한 인원</dd></dl></div></section>
+<section class="row txt"><h2 data-en="Problem">문제</h2><p data-en="Who was struggling, when, and why. Start with one scene you saw yourself.">누가, 언제, 무엇 때문에 불편했는지 적을 자리입니다. 직접 본 장면 하나로 시작하면 좋아요.</p></section>
+<section class="row txt"><h2 data-en="Process">과정</h2><p data-en="What you observed, the ideas you dropped, and why you chose this one.">무엇을 관찰했고, 어떤 안을 버렸고, 왜 이 안을 골랐는지 적을 자리입니다.</p></section>
+<section class="row pair"><img class="shot half a" src="img/temple.jpg" alt="기와지붕과 단청이 있는 전각"><img class="shot half b" src="img/temple.jpg" alt="기와지붕과 단청이 있는 전각"></section>
+<section class="row txt"><h2 data-en="Outcome">결과</h2><p data-en="The finished work, and what changed for the people who tried it.">완성된 모습과, 써 본 사람에게 무엇이 달라졌는지 적을 자리입니다.</p></section>
+<nav class="row next" aria-label="Projects"><a href="#work" data-en="All work">전체 작업</a><a class="nx" href="#project-3"><span  data-en="Next">다음 작업</span><b  data-en="Project three">작업 이름 셋</b></a></nav>
+</main>
+<main class="det" id="d-project-3" hidden>
+<section class="row"><h1 class="ttl" tabindex="-1" data-en="Project three">작업 이름 셋</h1>
+<img class="shot full" src="img/flower.jpg" alt="주황빛 다알리아 꽃">
+<div class="meta"><dl class="fact"><dt data-en="Type">분류</dt><dd data-en="Graphic">그래픽</dd></dl><dl class="fact"><dt data-en="Year">연도</dt><dd data-en="2027 (sample)">2027 (예시)</dd></dl><dl class="fact"><dt data-en="Role">맡은 일</dt><dd data-en="What you did">직접 맡은 일</dd></dl><dl class="fact"><dt data-en="Team">팀</dt><dd data-en="Number of people">함께한 인원</dd></dl></div></section>
+<section class="row txt"><h2 data-en="Problem">문제</h2><p data-en="Who was struggling, when, and why. Start with one scene you saw yourself.">누가, 언제, 무엇 때문에 불편했는지 적을 자리입니다. 직접 본 장면 하나로 시작하면 좋아요.</p></section>
+<section class="row txt"><h2 data-en="Process">과정</h2><p data-en="What you observed, the ideas you dropped, and why you chose this one.">무엇을 관찰했고, 어떤 안을 버렸고, 왜 이 안을 골랐는지 적을 자리입니다.</p></section>
+<section class="row pair"><img class="shot half a" src="img/flower.jpg" alt="주황빛 다알리아 꽃"><img class="shot half b" src="img/flower.jpg" alt="주황빛 다알리아 꽃"></section>
+<section class="row txt"><h2 data-en="Outcome">결과</h2><p data-en="The finished work, and what changed for the people who tried it.">완성된 모습과, 써 본 사람에게 무엇이 달라졌는지 적을 자리입니다.</p></section>
+<nav class="row next" aria-label="Projects"><a href="#work" data-en="All work">전체 작업</a><a class="nx" href="#project-4"><span  data-en="Next">다음 작업</span><b  data-en="Project four">작업 이름 넷</b></a></nav>
+</main>
+<main class="det" id="d-project-4" hidden>
+<section class="row"><h1 class="ttl" tabindex="-1" data-en="Project four">작업 이름 넷</h1>
+<img class="shot full" src="img/cat.jpg" alt="얼룩 고양이 얼굴">
+<div class="meta"><dl class="fact"><dt data-en="Type">분류</dt><dd data-en="Personal work">개인 작업</dd></dl><dl class="fact"><dt data-en="Year">연도</dt><dd data-en="2027 (sample)">2027 (예시)</dd></dl><dl class="fact"><dt data-en="Role">맡은 일</dt><dd data-en="What you did">직접 맡은 일</dd></dl><dl class="fact"><dt data-en="Team">팀</dt><dd data-en="Number of people">함께한 인원</dd></dl></div></section>
+<section class="row txt"><h2 data-en="Problem">문제</h2><p data-en="Who was struggling, when, and why. Start with one scene you saw yourself.">누가, 언제, 무엇 때문에 불편했는지 적을 자리입니다. 직접 본 장면 하나로 시작하면 좋아요.</p></section>
+<section class="row txt"><h2 data-en="Process">과정</h2><p data-en="What you observed, the ideas you dropped, and why you chose this one.">무엇을 관찰했고, 어떤 안을 버렸고, 왜 이 안을 골랐는지 적을 자리입니다.</p></section>
+<section class="row pair"><img class="shot half a" src="img/cat.jpg" alt="얼룩 고양이 얼굴"><img class="shot half b" src="img/cat.jpg" alt="얼룩 고양이 얼굴"></section>
+<section class="row txt"><h2 data-en="Outcome">결과</h2><p data-en="The finished work, and what changed for the people who tried it.">완성된 모습과, 써 본 사람에게 무엇이 달라졌는지 적을 자리입니다.</p></section>
+<nav class="row next" aria-label="Projects"><a href="#work" data-en="All work">전체 작업</a><a class="nx" href="#project-5"><span  data-en="Next">다음 작업</span><b  data-en="Project five">작업 이름 다섯</b></a></nav>
+</main>
+<main class="det" id="d-project-5" hidden>
+<section class="row"><h1 class="ttl" tabindex="-1" data-en="Project five">작업 이름 다섯</h1>
+<img class="shot full" src="img/shapes.jpg" alt="색색의 공이 쌓인 입체 도형">
+<div class="meta"><dl class="fact"><dt data-en="Type">분류</dt><dd data-en="Graphic">그래픽</dd></dl><dl class="fact"><dt data-en="Year">연도</dt><dd data-en="2027 (sample)">2027 (예시)</dd></dl><dl class="fact"><dt data-en="Role">맡은 일</dt><dd data-en="What you did">직접 맡은 일</dd></dl><dl class="fact"><dt data-en="Team">팀</dt><dd data-en="Number of people">함께한 인원</dd></dl></div></section>
+<section class="row txt"><h2 data-en="Problem">문제</h2><p data-en="Who was struggling, when, and why. Start with one scene you saw yourself.">누가, 언제, 무엇 때문에 불편했는지 적을 자리입니다. 직접 본 장면 하나로 시작하면 좋아요.</p></section>
+<section class="row txt"><h2 data-en="Process">과정</h2><p data-en="What you observed, the ideas you dropped, and why you chose this one.">무엇을 관찰했고, 어떤 안을 버렸고, 왜 이 안을 골랐는지 적을 자리입니다.</p></section>
+<section class="row pair"><img class="shot half a" src="img/shapes.jpg" alt="색색의 공이 쌓인 입체 도형"><img class="shot half b" src="img/shapes.jpg" alt="색색의 공이 쌓인 입체 도형"></section>
+<section class="row txt"><h2 data-en="Outcome">결과</h2><p data-en="The finished work, and what changed for the people who tried it.">완성된 모습과, 써 본 사람에게 무엇이 달라졌는지 적을 자리입니다.</p></section>
+<nav class="row next" aria-label="Projects"><a href="#work" data-en="All work">전체 작업</a><a class="nx" href="#project-1"><span  data-en="Next">다음 작업</span><b  data-en="Project one">작업 이름 하나</b></a></nav>
+</main></div>
+<footer class="row end"><p>샘플 사진: 커피잔 Rachel Michetti (CC0), 고양이 Stefan van der Walt (CC0), 전각 <a href="https://www.flickr.com/photos/danielbuechele/6061409035/">danielbuechele</a>, 꽃 <a href="https://www.flickr.com/photos/vultilion/6056698931/">vultilion</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, 색 효과 적용).</p><p class="cp" lang="en">© 2027 Jaewon Shin. All rights reserved.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement;
+const S=$('site');
+// 컴퓨터(넓은 화면 + 마우스)인지. 아니면 게임을 끄고 Work를 두 줄 배치로 보여 줌
+const PC=matchMedia('(min-width:1024px) and (hover:hover)');
+S.querySelectorAll('[data-en]').forEach(x=>{x.innerHTML=`<span class="ko" lang="ko">${x.innerHTML}</span><span class="en" lang="en">${x.dataset.en}</span>`});
+const lang=e=>{S.classList.toggle('e',e);R.lang=e?'en':'ko';$('kr').setAttribute('aria-pressed',!e);$('en').setAttribute('aria-pressed',e)};
+$('kr').addEventListener('click',()=>lang(false));$('en').addEventListener('click',()=>lang(true));lang(true);
+// 지금 보고 있는 구역의 메뉴에 밑줄
+const links=[...document.querySelectorAll('header nav>a')],home=$('home');
+const tint=()=>{let now='work';if(!home.hidden){now=$('about').getBoundingClientRect().top<Math.max(innerHeight*.5,keep()+8)?'about':'top';for(const i of['work','contact'])if($(i).getBoundingClientRect().top<innerHeight*.5)now=i;if(scrollY>0&&innerHeight+scrollY>=R.scrollHeight-4)now='contact'}
+if(dest)now=dest;
+links.forEach(a=>a.hash==='#'+now?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+let raf=0,dest='';const ask=()=>{raf||=requestAnimationFrame(()=>{raf=0;tint()})};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+// 메인과 상세 페이지 전환: 주소 끝의 #project-1 같은 이름으로 구분. 뒤로 가면 보던 위치로 돌아감
+let y=0,go=false;history.scrollRestoration='manual';
+const jump=t=>{cancelAnimationFrame(fly);scrollTo({top:t,behavior:'instant'})};
+// 메뉴를 누르면 바로 빠르게 출발하고, 1.3초에 걸쳐 천천히 멈춤 (ease-out). 도중에 직접 스크롤하면 멈춤
+let fly=0;const glide=t=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){dest='';return jump(t)}cancelAnimationFrame(fly);
+const a=scrollY,b=Math.max(0,Math.min(t,R.scrollHeight-innerHeight)),t0=performance.now(),step=n=>{const p=Math.min(1,Math.max(0,(n-t0)/1300)),k=1-(1-p)**4;scrollTo({top:a+(b-a)*k,behavior:'instant'});if(p<1)fly=requestAnimationFrame(step);else{dest='';ask()}};fly=requestAnimationFrame(step)};
+for(const v of['wheel','touchstart','keydown'])addEventListener(v,()=>{cancelAnimationFrame(fly);dest='';ask()},{passive:true});
+const keep=()=>parseFloat(getComputedStyle($('about')).scrollMarginTop)||0;
+const top=i=>i==='top'?0:Math.max(0,Math.round($(i).getBoundingClientRect().top+scrollY-(i==='about'?keep():0)));
+const route=()=>{const i=location.hash.slice(1),d=i.startsWith('project-')&&$('d-'+i),was=home.hidden;
+document.querySelectorAll('.det').forEach(e=>e.hidden=e!==d);home.hidden=!!d;
+if(d){jump(0);d.querySelector('h1').focus({preventScroll:true})}
+else if(was&&!go)jump(y);
+go=false;ask()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const i=a.hash.slice(1);
+if(['top','about','work','contact'].includes(i)){e.preventDefault();const was=home.hidden;if(location.hash)try{history.pushState(null,'',location.pathname+location.search)}catch{}
+if(was){document.querySelectorAll('.det').forEach(d=>d.hidden=true);home.hidden=false;if(i==='top'){jump(0);ask();return}jump(y)}dest=i;glide(top(i));ask();return}
+if(!home.hidden)y=scrollY;go=true;if(a.hash===location.hash){e.preventDefault();route()}});
+// 새로고침하면 항상 표지부터 (상세 페이지는 그 페이지의 맨 위부터)
+if(location.hash&&!location.hash.startsWith('#project-'))try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+// 주소에 #about 같은 구역 이름이 뒤늦게 붙어도 그 구역으로 내려가지 않게 지움
+addEventListener('hashchange',()=>{if(/^#(top|about|work|contact)$/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch{}route()});route();jump(0);
+// 열린 뒤 직접 움직이기 전까지는 맨 위에 붙잡아 둠 (브라우저나 바깥 화면이 예전 위치로 되돌리는 것을 막음, 최대 5초)
+{const pin=()=>{if(scrollY)jump(0)},ev=['wheel','touchstart','pointerdown','mousedown','keydown','click'],free=()=>{removeEventListener('scroll',pin);for(const v of ev)removeEventListener(v,free,true)};
+addEventListener('scroll',pin);for(const v of ev)addEventListener(v,free,{capture:true,passive:true});setTimeout(free,5000)}
+
+// 떠다니는 블록: 벽과 서로에게 부딪히면 튕김. 마우스를 올린 블록은 멈춰서 누르기 쉬움
+const W=$('work'),B=[...W.querySelectorAll('.item')].map((el,i)=>{const a=[.7,2.5,-.85,-2.3,.95][i%5]+Math.floor(i/5)*.4;const b={el,t:0,x:0,y:0,vx:Math.cos(a),vy:Math.sin(a),f:[[.08,.95],[.95,.05],[.3,.25],[.92,.95],[.52,.92]][i%5],stop:false};
+el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')b.stop=true});el.addEventListener('pointerleave',()=>b.stop=el.matches(':focus-visible'));el.addEventListener('focus',()=>b.stop=el.matches(':focus-visible'));el.addEventListener('blur',()=>b.stop=false);return b});
+// 제목과 태그가 있는 왼쪽 위도 벽처럼 취급해서 블록이 글씨를 가리지 않음
+const O={x:0,y:0,w:0,h:0,vx:0,vy:0,stop:true};
+const tp=document.querySelector('header').offsetHeight;
+let aw=0,ah=0,seen=false,last=0;
+// 휴대폰, 태블릿: 사진을 크게, 한 줄에 최대 2개. 넓이는 모두 같고, 제자리에서 몇 픽셀만 천천히 움직임
+let small=false,amp=0;
+const place=()=>{const w=W.clientWidth,ph=w<640,m=parseFloat(getComputedStyle($('wh').parentNode).paddingLeft)||16,mar=m,A=w-2*mar,gap=ph?20:36,min=ph?16:24;amp=ph?5:9;
+W.style.setProperty('--b',Math.min(400,A*(ph?.51:.44))+'px');for(const b of B){b.w=b.el.offsetWidth;b.h=b.el.offsetHeight}
+let y=$('wh').getBoundingClientRect().bottom-W.getBoundingClientRect().top+(ph?24:40),side=1;const left=[...B],done=[];
+// 이미 놓인 사진과 가로로 겹치면 그 아래에 놓음
+const put=(b,x)=>{b.hx=x;b.hy=Math.max(y,...done.filter(d=>x<d.hx+d.w+gap&&d.hx<x+b.w+gap).map(d=>d.hy+d.h+gap));return b};
+while(left.length){const a=left.shift(),j=left.findIndex(b=>a.w+b.w+min<=A);
+if(j<0){done.push(put(a,side?w-mar-a.w:mar));side=1-side}else{const b=left.splice(j,1)[0];put(a,mar);put(b,w-mar-b.w);a.hy=b.hy=Math.max(a.hy,b.hy);done.push(a,b);side=1}}
+W.style.height=Math.ceil(Math.max(...B.map(b=>b.hy+b.h))+(ph?40:64))+'px';draw()};
+const size=()=>{if(!W.clientWidth)return;const s=!PC.matches;if(s!==small){small=s;aw=ah=0;W.classList.toggle('sm',s);W.style.height='';W.style.removeProperty('--b')}
+if(small)return place();const w=W.clientWidth,h=W.clientHeight;for(const b of B){const X=aw?b.x/Math.max(1,aw-b.w):b.f[0],Y=ah?(b.y-tp)/Math.max(1,ah-tp-b.h):b.f[1];b.w=b.el.offsetWidth;b.h=b.el.offsetHeight;b.x=X*(w-b.w);b.y=tp+Y*(h-tp-b.h)}aw=w;ah=h;const q=$('wh').getBoundingClientRect(),o=W.getBoundingClientRect();O.w=q.right-o.left+16;O.h=q.bottom-o.top+16;if(O.w>w*.7)O.w=w;for(let n=0;n<300;n++)solve();draw()};
+const draw=()=>{if(small)B.forEach((b,i)=>{b.x=b.hx+amp*Math.sin(b.t*(.42+i*.05)+i*2.1);b.y=b.hy+amp*Math.sin(b.t*(.5+i*.04)+i*1.3+1)});for(const b of B)b.el.style.transform=`translate3d(${b.x}px,${b.y}px,0)`};
+// 부딪힌 뒤에도 속도는 일정하게, 한 방향으로만 미끄러지지 않게
+const even=b=>{const m=Math.hypot(b.vx,b.vy)||1;let x=b.vx/m,y=b.vy/m;const lo=.35;if(Math.abs(x)<lo)x=(x<0?-1:1)*lo;if(Math.abs(y)<lo)y=(y<0?-1:1)*lo;const k=Math.hypot(x,y);b.vx=x/k;b.vy=y/k};
+const hit=(a,b)=>{const dx=b.x+b.w/2-a.x-a.w/2,dy=b.y+b.h/2-a.y-a.h/2,ox=(a.w+b.w)/2-Math.abs(dx),oy=(a.h+b.h)/2-Math.abs(dy);if(ox<=0||oy<=0)return;
+const [p,v,o,s]=ox<oy?['x','vx',ox,dx<0?-1:1]:['y','vy',oy,dy<0?-1:1],ka=a.stop?0:b.stop?1:.5;a[p]-=s*o*ka;b[p]+=s*o*(1-ka)*(b.stop?0:1);
+if((a[v]-b[v])*s>0||a.stop||b.stop){if(a.stop)b[v]=s*Math.abs(b[v]);else if(b.stop)a[v]=-s*Math.abs(a[v]);else{const t=a[v];a[v]=b[v];b[v]=t;if(a[v]*s>0)a[v]*=-1;if(b[v]*s<0)b[v]*=-1}if(!a.stop)even(a);if(!b.stop)even(b)}};
+const wall=b=>{const X=aw-b.w,Y=ah-b.h;if(b.x<0){b.x=0;b.vx=Math.abs(b.vx)}else if(b.x>X){b.x=X;b.vx=-Math.abs(b.vx)}if(b.y<tp){b.y=tp;b.vy=Math.abs(b.vy)}else if(b.y>Y){b.y=Y;b.vy=-Math.abs(b.vy)}};
+const solve=()=>{for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++)hit(B[i],B[j]);for(const b of B){hit(O,b);wall(b)}};
+const move=d=>{const v=18*d;for(const b of B)if(!b.stop){b.x+=b.vx*v;b.y+=b.vy*v}
+for(let n=0;n<4;n++)solve()};
+const float=n=>{if(!seen)return;const d=Math.min(.05,(n-last)/1000);if(small){for(const b of B)if(!b.stop)b.t+=d}else move(d);last=n;draw();requestAnimationFrame(float)};
+const ro=new ResizeObserver(size);ro.observe(W);ro.observe($("wh"));PC.addEventListener("change",size);size();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v&&!seen){seen=true;last=performance.now();requestAnimationFrame(float)}else if(!v)seen=false}).observe(W);
+// 이름 글자 늘이기
+const N=$('top').querySelector('h1'),cx=document.createElement('canvas').getContext('2d');
+// 한글 이름은 Interop 500의 윤곽선을 자음과 모음으로 나눈 것 [글자 폭, 획들] (이름이 바뀌면 다시 만들어야 함)
+const K={"신":[2445,[["M148 -1060 155 -1063Q292 -1113 400 -1198Q507 -1282 582 -1390Q656 -1498 696 -1624Q735 -1750 735 -1884V-2126H1024V-1884Q1024 -1754 1064 -1634Q1103 -1513 1177 -1411Q1251 -1309 1357 -1230Q1463 -1151 1596 -1105L1602 -1103L1457 -878L1452 -880Q1251 -954 1106 -1092Q962 -1229 883 -1413Q843 -1317 786 -1229Q729 -1141 656 -1067Q583 -993 494 -934Q404 -874 299 -835L294 -833Z"],["M1837 -2255H2120V-505H1837Z"],["M550 -678H836V89H550Z",[0,1]],["M550 -143H2189V89H550Z",null,2]]],"재":[2445,[["M106 -551 111 -554Q208 -610 282 -684Q356 -759 411 -846Q466 -933 503 -1030Q540 -1128 562 -1230Q585 -1332 595 -1434Q605 -1537 605 -1636V-1763H174V-1997H1280V-1763H881V-1636Q881 -1543 892 -1446Q902 -1350 926 -1256Q949 -1161 987 -1072Q1025 -982 1080 -902Q1134 -823 1207 -756Q1280 -690 1374 -641L1380 -638L1215 -421L1210 -423Q1121 -472 1050 -537Q979 -602 922 -678Q866 -755 824 -840Q782 -925 752 -1013Q724 -915 683 -819Q642 -723 585 -636Q528 -549 453 -474Q378 -399 283 -342L279 -339Z"],["M1414 -2216H1681V-1320H1932V-2261H2202V134H1932V-1085H1681V23H1414Z"]]],"원":[2443,[["M665 -1350Q589 -1371 524 -1406Q459 -1441 412 -1490Q364 -1540 337 -1604Q310 -1667 310 -1744Q310 -1821 337 -1884Q364 -1948 412 -1998Q459 -2047 524 -2082Q589 -2117 665 -2138Q725 -2154 786 -2161Q846 -2168 908 -2168Q973 -2168 1037 -2160Q1101 -2152 1163 -2134Q1236 -2113 1298 -2077Q1361 -2041 1406 -1992Q1452 -1943 1478 -1881Q1503 -1819 1503 -1744Q1503 -1670 1478 -1608Q1452 -1545 1406 -1496Q1361 -1447 1299 -1411Q1237 -1375 1163 -1354Q1101 -1336 1037 -1328Q973 -1320 908 -1320Q846 -1320 786 -1327Q725 -1334 665 -1350ZM581 -1744Q581 -1684 612 -1644Q642 -1603 689 -1578Q736 -1552 794 -1541Q853 -1530 908 -1530Q963 -1530 1020 -1542Q1078 -1553 1126 -1578Q1173 -1604 1203 -1644Q1233 -1685 1233 -1744Q1233 -1803 1203 -1844Q1173 -1884 1126 -1910Q1078 -1935 1020 -1946Q963 -1957 908 -1957Q853 -1957 794 -1946Q736 -1935 689 -1910Q642 -1885 612 -1844Q581 -1804 581 -1744Z"],["M1378 -861H1845V-2261H2129V-439H1845V-660H1378Z"],["M794 -1000H1077V-515H794Z",[0,3]],["M127 -1176 134 -1177Q325 -1178 516 -1180Q708 -1183 900 -1190Q1091 -1197 1282 -1210Q1473 -1224 1662 -1248H1668L1691 -1044L1686 -1043Q1385 -991 1077 -974L794 -958Q636 -951 480 -948Q325 -945 168 -945H163Z",null,2],["M450 -626H733V89H450Z",[0,1,2,3]],["M450 -144H2184V89H450Z",null,4]]]};
+N.querySelectorAll('.ko,.en').forEach(l=>{const t=l.textContent;l.setAttribute('role','img');l.setAttribute('aria-label',t);
+l.innerHTML=[...t].map(c=>c===' '?' ':K[c]&&l.className==='ko'?`<i aria-hidden="true" data-c="${c}" style="width:${(K[c][0]/2816-.075).toFixed(4)}em"><svg viewBox="0 -2502.6 ${K[c][0]} 2956.8">${K[c][1].map(p=>`<path d="${p[0]}"/>`).join('')}</svg></i>`:`<i aria-hidden="true"><b>${c}</b></i>`).join('')});
+const far_=()=>innerWidth<640?.7:1,l_=i=>i.dataset.c,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+N.addEventListener('click',e=>{const i=e.target.closest('i');if(!i||calm())return;const roof=document.querySelector('header').offsetHeight+24;let el=i.querySelector('b'),k,now;
+if(el){now=new DOMMatrix(getComputedStyle(el).transform).d;el.getAnimations().forEach(a=>a.cancel());
+// 글자의 실제 위아래 끝을 재서, 아래는 고정하고 위는 상단바 바로 아래까지
+const f=getComputedStyle(N);cx.font=`${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;const m=cx.measureText(el.textContent),b=el.getBoundingClientRect(),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent;
+const foot=(b.height-A-D)/2+A+m.actualBoundingBoxDescent;k=far_()*(b.top+foot-roof)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent);el.style.transformOrigin=`50% ${foot}px`}
+// 한글: 누른 획만 늘어남. 받침 ㄴ과 ㅜ는 세로획이 자라면서 위의 획들을 밀어 올림. 빈 곳을 누르면 가장 가까운 획
+else{const P=[...i.querySelectorAll('path')],far=p=>{const b=p.getBoundingClientRect();return Math.hypot(Math.max(b.left-e.clientX,0,e.clientX-b.right),Math.max(b.top-e.clientY,0,e.clientY-b.bottom))};
+el=e.target.closest('path')||[...P].sort((a,b)=>far(a)-far(b))[0];const Q=K[l_(i)][1];let q=P.indexOf(el);if(Q[q][2]!=null)q=Q[q][2];el=P[q];
+const M=i.firstChild.getScreenCTM(),Y=p=>{const b=p.getBBox();return [M.f+M.d*b.y,M.f+M.d*(b.y+b.height)]},[t0,b0]=Y(el),up=Q[q][1],T0=[{easing:'cubic-bezier(.2,.75,.2,1)'},{offset:.2,easing:'cubic-bezier(.45,0,.15,1)'},{}],D={duration:2600};
+k=up?1+far_()*Math.min(Math.min(t0,...up.map(u=>Y(P[u])[0]))-roof,M.d*2350*(PC.matches?4:99))/(b0-t0):Math.max(1.6,Math.min(PC.matches?7:99,far_()*(b0-roof)/(b0-t0)));now=+(getComputedStyle(el).scale.split(' ')[1]||1);
+for(const p of P)p.getAnimations().forEach(a=>{if(a.id==='s'+q)a.cancel()});
+el.animate([now,k,1].map((v,n)=>({scale:`1 ${v}`,...T0[n]})),{...D,id:'s'+q});
+if(up)for(const u of up)P[u].animate([now,k,1].map((v,n)=>({translate:`0 ${-(v-1)*(b0-t0)/M.d}px`,...T0[n]})),{...D,id:'s'+q,composite:'add'});return}
+k=Math.max(1.6,Math.min(PC.matches?7:99,k));
+el.animate([{transform:`scaleY(${now})`,easing:'cubic-bezier(.2,.75,.2,1)'},{transform:`scaleY(${k})`,offset:.2,easing:'cubic-bezier(.45,0,.15,1)'},{transform:'scaleY(1)'}],{duration:2600})});
+// 갈대: 마우스가 스친 방향과 빠르기만큼 글자가 휘었다가, 흔들리며 천천히 멈춤
+const reeds=[...N.querySelectorAll('i')].map((el,n)=>({el,a:0,v:0,p:0,f:3.1+(n*7%5)*.12}));let px=null,wind=0,wt=0;
+const sway=n=>{const d=Math.min(.04,(n-wt)/1000);wt=n;let busy=false;for(const r of reeds){for(let s=0;s<2;s++){const g=r.p*Math.min(1,d*2.5);r.p-=g;r.v+=g+(-r.f*r.f*r.a-1.7*r.v)*d/2;r.a+=r.v*d/2}
+r.a=Math.max(-5,Math.min(5,r.a));if(Math.abs(r.a)+Math.abs(r.v)+Math.abs(r.p)>.03)busy=true;else r.a=r.v=0;r.el.style.transform=r.a?`skewX(${-r.a}deg)`:''}wind=busy?requestAnimationFrame(sway):0};
+N.addEventListener('pointerleave',()=>px=null);
+N.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||calm())return;const dx=px===null?0:e.clientX-px,z=parseFloat(getComputedStyle(N).fontSize);px=e.clientX;if(!dx)return;
+for(const r of reeds){const b=r.el.parentNode.getBoundingClientRect(),c=b.left+r.el.offsetLeft-r.el.parentNode.offsetLeft+r.el.offsetWidth/2;r.p+=Math.exp(-(((px-dx/2-c)/(z*.7+Math.abs(dx)/2))**2))*Math.max(-z,Math.min(z,dx))*12/z}
+if(!wind){wt=performance.now();wind=requestAnimationFrame(sway)}});
+// ===== 이스터 에그: 이름을 순서대로 누르면 시작되는 비행기 게임 =====
+{
+const LAT={"J":"M1329 -2048V-596Q1329 -448 1284 -332Q1240 -216 1158 -136Q1077 -56 962 -14Q847 28 706 28Q576 28 465 -8Q354 -43 272 -112Q191 -181 145 -282Q99 -382 99 -512H406Q406 -448 429 -396Q452 -345 492 -309Q533 -273 590 -254Q646 -234 714 -234Q862 -234 941 -326Q1020 -418 1021 -596V-2048Z","S":"M1342 -1510Q1334 -1581 1300 -1636Q1265 -1692 1210 -1730Q1154 -1769 1080 -1789Q1006 -1809 918 -1809Q824 -1809 748 -1786Q671 -1763 618 -1722Q565 -1682 536 -1626Q507 -1571 507 -1506Q507 -1433 542 -1380Q578 -1328 632 -1292Q687 -1256 753 -1232Q819 -1209 879 -1194L1079 -1142Q1144 -1126 1213 -1102Q1282 -1079 1348 -1046Q1413 -1013 1471 -968Q1529 -924 1573 -865Q1617 -806 1642 -732Q1668 -658 1668 -566Q1668 -436 1617 -326Q1566 -216 1469 -136Q1372 -56 1231 -11Q1090 34 910 34Q738 34 600 -8Q461 -49 362 -127Q264 -205 208 -316Q152 -427 144 -566H454Q461 -482 499 -420Q537 -359 598 -318Q660 -277 740 -257Q819 -237 908 -237Q1007 -237 1090 -261Q1173 -285 1234 -328Q1294 -372 1328 -433Q1362 -494 1362 -569Q1362 -637 1332 -686Q1302 -736 1250 -772Q1198 -808 1127 -834Q1056 -859 974 -881L732 -947Q609 -980 510 -1029Q411 -1078 342 -1144Q273 -1210 236 -1296Q199 -1381 199 -1488Q199 -1620 254 -1728Q310 -1837 408 -1914Q505 -1992 638 -2034Q771 -2076 925 -2076Q1081 -2076 1211 -2034Q1341 -1991 1435 -1916Q1529 -1841 1583 -1737Q1637 -1633 1640 -1510Z","a":"M648 34Q539 34 444 4Q349 -27 279 -86Q209 -146 169 -234Q129 -321 129 -434Q129 -521 152 -586Q176 -652 217 -700Q258 -749 314 -782Q371 -815 436 -836Q501 -858 573 -872Q645 -885 718 -893Q822 -905 896 -913Q969 -921 1016 -934Q1062 -946 1084 -968Q1106 -991 1106 -1032V-1039Q1106 -1170 1033 -1242Q960 -1314 814 -1314Q739 -1314 680 -1296Q621 -1278 577 -1248Q533 -1218 504 -1180Q474 -1141 457 -1100L176 -1164Q214 -1269 278 -1344Q343 -1418 426 -1465Q510 -1512 608 -1534Q706 -1556 810 -1556Q871 -1556 939 -1548Q1007 -1539 1073 -1516Q1139 -1494 1200 -1456Q1260 -1417 1306 -1358Q1352 -1298 1379 -1215Q1406 -1132 1406 -1020V0H1114V-210H1102Q1081 -167 1043 -124Q1005 -80 949 -45Q893 -10 818 12Q743 34 648 34ZM713 -206Q806 -206 880 -235Q953 -264 1004 -312Q1054 -360 1080 -423Q1107 -486 1107 -554V-752Q1096 -741 1072 -732Q1047 -723 1014 -714Q980 -706 942 -700Q904 -693 866 -688Q829 -682 795 -678Q761 -673 737 -670Q672 -661 614 -645Q557 -629 514 -602Q472 -574 447 -532Q422 -490 422 -430Q422 -375 444 -333Q465 -291 504 -262Q543 -234 596 -220Q650 -206 713 -206Z","e":"M863 31Q693 31 558 -25Q422 -81 328 -184Q233 -288 182 -434Q132 -579 132 -758Q132 -935 183 -1082Q234 -1229 327 -1334Q420 -1439 551 -1498Q682 -1556 842 -1556Q929 -1556 1013 -1538Q1097 -1519 1173 -1480Q1249 -1440 1312 -1378Q1376 -1317 1423 -1231Q1470 -1145 1496 -1034Q1522 -923 1522 -784V-678H430Q433 -567 466 -481Q498 -395 555 -336Q612 -277 691 -246Q770 -216 866 -216Q994 -216 1086 -271Q1179 -326 1220 -435L1503 -384Q1478 -290 1422 -214Q1365 -137 1283 -82Q1201 -28 1095 2Q989 31 863 31ZM1229 -902Q1229 -990 1201 -1064Q1173 -1139 1123 -1194Q1073 -1248 1002 -1278Q931 -1309 844 -1309Q753 -1309 678 -1276Q604 -1243 550 -1187Q497 -1131 466 -1058Q436 -984 431 -902Z","h":"M500 0H201V-2048H496V-1286H515Q542 -1348 583 -1398Q624 -1448 680 -1483Q736 -1518 808 -1537Q880 -1556 970 -1556Q1089 -1556 1186 -1520Q1283 -1483 1352 -1410Q1421 -1337 1458 -1229Q1496 -1121 1496 -977V0H1197V-941Q1197 -1025 1174 -1092Q1152 -1158 1110 -1204Q1067 -1249 1006 -1273Q945 -1297 868 -1297Q788 -1297 720 -1272Q653 -1246 604 -1196Q555 -1147 528 -1076Q500 -1004 500 -912Z","i":"M201 -1536H500V0H201ZM352 -1773Q313 -1773 278 -1787Q244 -1801 218 -1825Q193 -1849 178 -1882Q163 -1914 163 -1951Q163 -1988 178 -2020Q193 -2053 218 -2078Q244 -2102 278 -2116Q313 -2130 352 -2130Q391 -2130 425 -2116Q459 -2102 485 -2078Q511 -2053 526 -2020Q541 -1988 541 -1951Q541 -1914 526 -1882Q511 -1849 485 -1825Q459 -1801 425 -1787Q391 -1773 352 -1773Z","n":"M500 0H201V-1536H488V-1286H507Q534 -1347 576 -1397Q617 -1447 674 -1482Q730 -1517 802 -1536Q873 -1556 960 -1556Q1078 -1556 1174 -1519Q1271 -1482 1340 -1409Q1408 -1336 1446 -1228Q1483 -1120 1483 -977V0H1184V-941Q1184 -1025 1162 -1091Q1139 -1157 1097 -1202Q1055 -1248 994 -1272Q934 -1297 858 -1297Q780 -1297 714 -1272Q649 -1246 601 -1196Q553 -1147 526 -1076Q500 -1004 500 -912Z","o":"M848 31Q686 31 554 -26Q421 -83 328 -187Q234 -291 183 -437Q132 -583 132 -761Q132 -940 183 -1087Q234 -1234 328 -1338Q421 -1442 554 -1499Q686 -1556 848 -1556Q1010 -1556 1142 -1499Q1275 -1442 1368 -1338Q1462 -1234 1513 -1087Q1564 -940 1564 -761Q1564 -583 1513 -437Q1462 -291 1368 -187Q1275 -83 1142 -26Q1010 31 848 31ZM849 -220Q954 -220 1032 -263Q1110 -306 1161 -380Q1212 -454 1237 -552Q1262 -651 1262 -762Q1262 -872 1237 -971Q1212 -1070 1161 -1144Q1110 -1219 1032 -1262Q954 -1306 849 -1306Q743 -1306 665 -1262Q587 -1219 536 -1144Q484 -1070 459 -971Q434 -872 434 -762Q434 -651 459 -552Q484 -454 536 -380Q587 -306 665 -263Q743 -220 849 -220Z","w":"M82 -1536H391L692 -408H707L1009 -1536H1318L1618 -413H1633L1932 -1536H2241L1790 0H1485L1173 -1109H1150L838 0H534Z"};
+const HOME=$('home'),css=k=>getComputedStyle(R).getPropertyValue(k).trim(),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=(a,b)=>a+Math.random()*(b-a);
+let seq=0,g=null,wait=0;
+// 순서 확인: 맞으면 다음으로, 같은 글자를 또 누르면 그대로, 틀리면 처음부터
+const step=(n,len)=>{if(n===seq)seq++;else if(n!==seq-1)seq=n===0?1:0;if(seq<len)return false;seq=0;return true};
+// 영어는 Jaewon 여섯 글자, 한글은 신재원 세 글자
+const need=()=>S.classList.contains('e')?6:3;
+const word=()=>N.querySelector(S.classList.contains('e')?'.en':'.ko');
+N.addEventListener('click',e=>{const i=e.target.closest('i');if(!i||g||wait||!PC.matches)return;const l=[...word().querySelectorAll('i')],n=l.indexOf(i);if(n>=0&&step(n,need()))wait=setTimeout(()=>{wait=0;start()},220)});
+
+// 글자(한글은 획)를 화면 위치, 크기, 윤곽선으로 바꿈
+const pieces=()=>{const out=[];for(const r of reeds){r.a=r.v=r.p=0;r.el.style.transform=''}
+[...word().querySelectorAll('i')].forEach((i,n)=>{const b=i.querySelector('b');
+const add=(ox,oy,k,ds,box,sy,ty)=>out.push({n,k,sub:ds.map(d=>new Path2D(d)),l:box.x,t:box.y,w:box.width,h:box.height,cx:box.x+box.width/2,cy:box.y+box.height/2,foot:box.foot,word:b?+(n>5):n,hx:ox+k*(box.x+box.width/2),hy:oy+k*(box.y+box.height/2),sy0:sy,ty0:ty,pulse:0});
+if(b){const f=getComputedStyle(N),z=parseFloat(f.fontSize);cx.font=`${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;const m=cx.measureText('x'),q=new DOMMatrix(getComputedStyle(b).transform).d;b.getAnimations().forEach(a=>a.cancel());
+const c=b.getBoundingClientRect(),A=m.fontBoundingBoxAscent,D=m.fontBoundingBoxDescent,p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',LAT[b.textContent]);probe.append(p);const x=p.getBBox();p.remove();
+add(c.left,c.top+scrollY+(c.height-A-D)/2+A,z/2816,[LAT[b.textContent]],{x:x.x,y:x.y,width:x.width,height:x.height,foot:x.y+x.height},q,0)}
+else{const M=i.firstChild.getScreenCTM(),P=[...i.querySelectorAll('path')],Q=K[i.dataset.c][1];const st=P.map(p=>{const c=getComputedStyle(p);return [+(c.scale.split(' ')[1]||1),parseFloat(c.translate.split(' ')[1])||0]});P.forEach(p=>p.getAnimations().forEach(a=>a.cancel()));
+P.forEach((p,j)=>{if(Q[j][2]!=null)return;const own=[p,...P.filter((_,z)=>Q[z][2]===j)],bs=own.map(o=>o.getBBox()),x=Math.min(...bs.map(o=>o.x)),y=Math.min(...bs.map(o=>o.y));
+add(M.e,M.f+scrollY,M.d,own.map(o=>o.getAttribute('d')),{x,y,width:Math.max(...bs.map(o=>o.x+o.width))-x,height:Math.max(...bs.map(o=>o.y+o.height))-y,foot:bs[0].y+bs[0].height},st[j][0],st[j][1]*M.d)});
+// '원'은 쓰는 순서(ㅇ ㅜ ㅓ ㄴ)로
+if(i.dataset.c==='원'){const l=out.length;[out[l-3],out[l-2]]=[out[l-2],out[l-3]]}}});out.forEach((p,i)=>p.i=i);return out};
+const probe=document.createElementNS('http://www.w3.org/2000/svg','svg');probe.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.append(probe);
+
+// 장애물 배치: 세로 줄마다 위아래로 나눠 놓고, 그 사이에 비행기가 지나갈 틈을 반드시 남김
+const lay=()=>{const {W:w,H:h,ps}=g,top=g.top,A=h-top,q=g.q=clamp(A/800,.72,1.1);g.speed=60+w*.12;
+// 왼쪽부터 이름 순서대로. 글자(음절)와 단어 사이는 조금 더 띄움. 높낮이와 각도만 무작위
+let u=0;const at=ps.map((p,i)=>i?(u+=p.word!==ps[i-1].word?1.45:1):0),x0=w*.17,x1=w*.9,dx=(x1-x0)/u,gap=250*q;
+const big=Math.max(...ps.map(p=>p.h*p.k)),wide=Math.max(...ps.map(p=>p.w*p.k)),s=clamp(Math.min((A-gap)*.42/big,dx*1.9/wide),.4,1.5),flip=Math.random()<.5?0:1;
+let c=top+A*rnd(.42,.58);ps.forEach((p,i)=>{if(i)c=clamp(c+rnd(-1,1)*Math.min(62*q,dx/g.speed*62*2),top+gap*.5+A*.13,h-gap*.5-A*.13);
+const up=(i+flip)%2===0,a=rnd(-.38,.38),W=p.w*p.k*s,H=p.h*p.k*s,half=(Math.abs(Math.sin(a))*W+Math.abs(Math.cos(a))*H)/2,free=up?c-gap/2-top-half*2:h-c-gap/2-half*2,off=half+rnd(0,.45)*Math.max(0,free);
+p.x=x0+dx*at[i];p.y=up?c-gap/2-off:c+gap/2+off;p.r=a;p.s=s;p.f=rnd(0,6.3)})};
+
+const start=()=>{if(HOME.hidden||g)return;const c=document.createElement('canvas');c.id='game';c.setAttribute('aria-hidden','true');g={c,x:c.getContext('2d'),ps:pieces(),mode:'out',t:0,clock:0,dots:[],plane:null,rest:0};S.append(c);fit();N.style.visibility='hidden';
+c.addEventListener('pointerdown',press);document.fonts.load('500 100px Interop','Nice to meet you 반갑습니다');g.last=performance.now();g.raf=requestAnimationFrame(tick)};
+const fit=()=>{const c=g.c,d=Math.min(2,devicePixelRatio||1);g.W=c.clientWidth;g.H=c.clientHeight;c.width=g.W*d;c.height=g.H*d;g.d=d;g.top=document.querySelector('header').offsetHeight;g.col={t:css('--t'),ink:css('--ink'),bg:css('--bg')};lay()};
+const stop=()=>{if(wait){clearTimeout(wait);wait=0}seq=0;if(!g)return;cancelAnimationFrame(g.raf);g.c.remove();g=null;
+// 이름을 깨끗한 상태로 새로 그림 (남은 움직임이나 크기가 다음 게임에 섞이지 않게)
+N.querySelectorAll('b,path').forEach(e=>{e.getAnimations().forEach(a=>a.cancel());e.style.transformOrigin=''});px=null;N.style.display='none';N.offsetHeight;N.style.display='';N.style.visibility=''};
+const home=()=>{if(g.mode==='back')return;for(const p of g.ps)[p.bx,p.by,p.br,p.bs]=pose(p);g.mode='back';g.t=0;seq=0;g.last_=g.ps.length-1};
+const spawn=()=>{g.plane={x:-40,y:g.top+(g.H-g.top)*.5,v:0,a:0,t:0,level:.5}};
+const flap=()=>{const p=g.plane;if(g.mode!=='play'||!p)return;p.level=0;p.v=-365*g.q;g.dots.push({x:p.x-14,y:p.y+10,vx:-40,vy:50,r:5,l:.4,m:.4})};
+const press=e=>{if(e.button)return;e.preventDefault();flap();if(g.mode!=='play')return;const b=g.c.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+let best=null,bd=10;for(const p of g.ps){const [u,v]=local(p,x,y),k=p.k*p.s,d=Math.hypot(Math.max(p.l-u,0,u-p.l-p.w),Math.max(p.t-v,0,v-p.t-p.h))*k;if(d<bd){bd=d;best=p}}
+if(best){for(const p of g.ps)if(p.n===best.n)p.pulse=1;if(step(best.n,need())){if(g.plane)burst(g.plane);g.plane=null;home()}}};
+addEventListener('keydown',e=>{if(!g||scrollY>g.H*.6||(e.code!=='Space'&&e.code!=='ArrowUp'))return;if(document.activeElement&&document.activeElement!==document.body)return;e.preventDefault();if(!e.repeat)flap()});
+for(const i of['en','kr'])$(i).addEventListener('click',stop);PC.addEventListener('change',stop);
+addEventListener('resize',()=>{if(g&&(g.c.clientWidth!==g.W||g.c.clientHeight!==g.H)){if(g.mode==='back')stop();else{const old=g.ps.map(p=>p.sy0);N.style.visibility='';g.ps=pieces();N.style.visibility='hidden';fit();if(g.mode==='play'){g.plane=null;g.rest=.6}}}});
+
+// 지금 글자의 위치: [x, y, 기울기, 크기]
+const back=t=>{const c=1.4;return 1+(c+1)*(t-1)**3+c*(t-1)**2},soft=t=>t<.5?4*t**3:1-(-2*t+2)**3/2;
+const pose=p=>{const bob=Math.sin(g.clock*1.6+p.f)*4;if(g.mode==='out'){const k=back(clamp((g.t-p.i*.022)/.75,0,1));return [p.hx+(p.x-p.hx)*k,p.hy+p.ty0*(1-k)+(p.y-p.hy)*k,p.r*k,1+(p.s-1)*k]}
+if(g.mode==='back'){const k=soft(clamp((g.t-(g.last_-p.i)*.035)/1.05,0,1));return [p.bx+(p.hx-p.bx)*k,p.by+(p.hy-p.by)*k,p.br*(1-k),p.bs+(1-p.bs)*k]}return [p.x,p.y+bob*clamp(g.t,0,1),p.r,p.s]};
+// 화면의 점을 글자 안의 좌표로 바꿈 (모양 그대로 충돌 판정)
+const local=(p,x,y)=>{const [X,Y,r,s]=pose(p),k=p.k*s,a=x-X,b=y-Y,c=Math.cos(r),n=Math.sin(r);return [(a*c+b*n)/k+p.cx,(-a*n+b*c)/k+p.cy]};
+const body=[[21,0],[15,-7],[15,7],[2,-10],[2,10],[-10,-8],[-10,8],[-20,-10],[-20,0]];
+// 인사말 자리: 한가운데, 글자와 겹치면 겹치지 않는 가장 가까운 높이로
+const spot=()=>{const m=g.H/2,a=g.W>700?168:116,b=g.W>700?30:22;const free=y=>{for(let u=-a;u<=a;u+=8)for(let v=-b;v<=b;v+=8){const X=g.W/2+u,Y=y+v;if(g.ps.some(p=>{const [i,j]=local(p,X,Y);return p.sub.some(d=>cx.isPointInPath(d,i,j))}))return false}return true};
+for(let o=0;o<160;o+=8){if(free(m-o))return m-o;if(free(m+o))return m+o}return m};
+const crash=pl=>{const c=Math.cos(pl.a),n=Math.sin(pl.a),z=g.z;return body.some(([u,v])=>{const x=pl.x+(u*c-v*n)*z,y=pl.y+(u*n+v*c)*z;return y>g.H||g.ps.some(p=>{const [a,b]=local(p,x,y);return a>p.l&&a<p.l+p.w&&b>p.t&&b<p.t+p.h&&p.sub.some(d=>cx.isPointInPath(d,a,b))})})};
+// 귀엽게 터짐: 하프톤 점들이 퍼지면서 작아짐
+const burst=p=>{for(let i=0;i<18;i++){const a=i/18*6.283+rnd(-.15,.15),v=(i%2?230:120)*rnd(.8,1.15);g.dots.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:i%2?4:7,l:.6,m:.6,ink:i%3===0,drag:3.5})}g.dots.push({x:p.x,y:p.y,vx:0,vy:0,r:40,l:.35,m:.35,ring:true})};
+const plane=(x,p)=>{const {ink,t,bg}=g.col,z=g.z;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(z,z);x.lineJoin='round';
+x.fillStyle=ink;x.beginPath();x.moveTo(-13,-3);x.lineTo(-23,-13);x.lineTo(-17,-13);x.lineTo(-5,-6);x.fill();
+x.beginPath();x.moveTo(-21,-3);x.quadraticCurveTo(-8,-10,6,-9);x.quadraticCurveTo(20,-8,20,0);x.quadraticCurveTo(20,8,6,8);x.quadraticCurveTo(-10,8,-21,-3);x.fill();
+x.fillStyle=bg;x.beginPath();x.arc(9,-2.5,3.6,0,6.3);x.fill();x.beginPath();x.arc(0,-2.5,1.8,0,6.3);x.arc(-6,-2.5,1.5,0,6.3);x.fill();
+x.fillStyle=t;x.strokeStyle=bg;x.lineWidth=1.5;x.beginPath();x.moveTo(5,2);x.lineTo(-10,13);x.lineTo(-15,13);x.lineTo(-7,2);x.closePath();x.fill();x.stroke();
+const h=10*Math.abs(Math.cos(p.t*38));x.strokeStyle=ink;x.lineWidth=2;x.lineCap='round';x.beginPath();x.moveTo(23,-h);x.lineTo(23,h);x.stroke();x.restore()};
+
+const tick=n=>{if(!g)return;const d=Math.min(.033,(n-g.last)/1000);g.last=n;g.raf=requestAnimationFrame(tick);if(HOME.hidden||scrollY>g.H*.75)return;g.t+=d;g.clock+=d;g.z=clamp(g.W/1200,.72,1.1);
+if(g.mode==='out'&&g.t>.98){g.mode='play';g.t=0;spawn()}
+if(g.mode==='back'&&g.t>1.05+.035*g.last_+.05){stop();return}
+// 완주하면 1.1초 동안 인사말, 그다음 글자가 모임
+if(g.hi>-.2){g.hi-=d;if(g.hi<=0&&g.mode==='play')home()}
+if(g.mode==='play'&&!(g.hi>0)){let p=g.plane;if(!p){if((g.rest-=d)<=0)spawn()}else{p.t+=d;
+{p.x+=g.speed*d;
+// 화면에 들어온 뒤 0.5초는 똑바로, 그다음부터 중력 (먼저 클릭하면 바로 조종)
+if(p.level>0){if(p.x>-20)p.level-=d}else p.v+=1100*g.q*d;p.y+=p.v*d;if(p.y<g.top+16){p.y=g.top+16;p.v=Math.max(0,p.v)}p.a+=(clamp(p.v/(620*g.q),-.45,.75)-p.a)*Math.min(1,d*10)}
+if((p.puff=(p.puff||0)-d)<0){p.puff=.075;g.dots.push({x:p.x-24*g.z,y:p.y,vx:-20,vy:0,r:3.4,l:.7,m:.7})}
+if(p.x>g.W+34){g.plane=null;g.hi=1.1;g.hy=spot()}else if(crash(p)){burst(p);g.plane=null;g.rest=.85}}}
+const x=g.x;x.setTransform(g.d,0,0,g.d,0,0);x.clearRect(0,0,g.W,g.H);
+g.dots=g.dots.filter(o=>(o.l-=d)>0);const dot=o=>{const k=o.l/o.m,f=Math.exp(-(o.drag||0)*d);o.vx*=f;o.vy*=f;o.x+=o.vx*d;o.y+=o.vy*d;x.beginPath();if(o.ring){x.strokeStyle=g.col.t;x.lineWidth=3*k;x.arc(o.x,o.y,o.r*(1-k*k)+4,0,6.3);x.stroke()}else{x.fillStyle=o.ink?g.col.ink:g.col.t;x.arc(o.x,o.y,o.r*k,0,6.3);x.fill()}};for(const o of g.dots)if(!o.drag&&!o.ring)dot(o);
+const hi=g.hi>-.2?clamp((1.1-g.hi)/.12,0,1)*clamp((g.hi+.2)/.2,0,1):0;
+x.fillStyle=g.col.t;for(const p of g.ps){const [X,Y,r,s]=pose(p),k=p.k*s*(1+.14*Math.sin(p.pulse*3.14));p.pulse=Math.max(0,p.pulse-d*3);const sy=g.mode==='out'?1+(p.sy0-1)*Math.max(0,1-g.t*3)**2:1;x.save();x.translate(X,Y);x.rotate(r);x.scale(k,k);x.translate(-p.cx,-p.cy);p.sub.forEach((q,j)=>{if(!j&&sy!==1){x.save();x.translate(0,p.foot);x.scale(1,sy);x.translate(0,-p.foot);x.fill(q);x.restore()}else x.fill(q)});x.restore()}
+if(hi>0){const w=S.classList.contains('e')?'Nice to meet you :)':'반갑습니다 :)';x.save();x.globalAlpha=hi;x.fillStyle='#1B1F1D';const z=g.W>700?32:22;x.font=`500 ${z}px Interop`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(w,g.W/2,g.hy+z*.35);x.restore()}
+for(const o of g.dots)if(o.drag||o.ring)dot(o);if(g.plane)plane(x,g.plane)};
+}
+// 태그 필터
+const T=[...W.querySelectorAll('.tags button')];let pin=null;
+const pick=t=>{W.classList.toggle('f',!!t);for(const b of B)b.el.classList.toggle('pick',b.el.dataset.tag===t);for(const x of T){x.classList.toggle('in',x.dataset.tag===t);x.setAttribute('aria-pressed',x.dataset.tag===pin)}};
+for(const x of T){const t=x.dataset.tag;x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(t)});x.addEventListener('pointerleave',()=>pick(pin));x.addEventListener('focus',()=>{if(x.matches(':focus-visible'))pick(t)});x.addEventListener('blur',()=>pick(pin));x.addEventListener('click',()=>{pin=pin===t?null:t;pick(pin)})}
+// 이메일: 누르면 주소가 복사됨
+let ct;$('copy').addEventListener('click',async()=>{const m='jay1isnocap@gmail.com',e=S.classList.contains('e');let ok=false;
+try{await navigator.clipboard.writeText(m);ok=true}catch{const f=document.createElement('textarea');f.value=m;f.style.cssText='position:fixed;opacity:0';document.body.append(f);f.select();try{ok=document.execCommand('copy')}catch{}f.remove();$('copy').focus({preventScroll:true})}
+$('copy').classList.toggle('ok',ok);$('done').textContent=ok?(e?'Copied':'복사했어요'):(e?'Select the address to copy it':'주소를 직접 선택해서 복사해 주세요');clearTimeout(ct);if(ok)ct=setTimeout(()=>{$('done').textContent='';$('copy').classList.remove('ok')},3000)});
+// 휴대폰, 태블릿: 손가락이 닿은 사진만 컬러가 되고 멈춤 (PC에서 마우스를 올린 것과 같음). 떼면 잠시 뒤 원래대로
+let held=null,off=0;const hold=b=>{if(b===held)return;if(held){held.stop=false;held.el.firstElementChild.classList.remove('on')}held=b;if(b){b.stop=true;b.el.firstElementChild.classList.add('on')}};
+const touch=e=>{clearTimeout(off);const p=e.touches[0],el=document.elementFromPoint(p.clientX,p.clientY),i=el&&el.closest('.item');hold(B.find(b=>b.el===i)||null)},lift=()=>{clearTimeout(off);off=setTimeout(()=>hold(null),500)};
+W.addEventListener('touchstart',touch,{passive:true});W.addEventListener('touchmove',touch,{passive:true});W.addEventListener('touchend',lift);W.addEventListener('touchcancel',lift);
+}
+</script></body></html>
